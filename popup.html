@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><title>Pinterest Pin Link Finder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-width:340px;background:#0a0a0a;color:#e8e8e8;font-family:Arial,sans-serif;font-size:13px}
+.header{background:linear-gradient(135deg,#e60023,#a80018);padding:12px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.header h1{font-size:14px;color:#fff}
+.credit{text-align:right;font-size:10px;line-height:1.5;color:#ffd6dd}
+.credit b{color:#fff}
+.credit a{color:#fff;text-decoration:underline}
+.body{padding:10px}
+.section{background:#111;border:1px solid #222;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.title{font-size:10px;color:#ff4d6d;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+textarea,input[type=text]{width:100%;background:#1a1a1a;border:1px solid #333;border-radius:7px;color:#fff;padding:8px 10px;font-size:12px;outline:none}
+textarea{min-height:130px;resize:vertical;font-family:monospace;line-height:1.6}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:#999}
+.row input[type=number]{width:70px;background:#1a1a1a;border:1px solid #333;border-radius:6px;color:#fff;padding:5px;text-align:center}
+.hint{font-size:10px;color:#666;margin-top:6px;line-height:1.6}
+.btns{display:flex;gap:6px;margin-bottom:8px}
+.main{flex:1;background:linear-gradient(135deg,#e60023,#a80018);color:#fff;border:none;border-radius:8px;padding:11px;font-weight:700;cursor:pointer}
+.main:disabled{opacity:.4;cursor:not-allowed}
+.stop{display:none;background:#333;color:#fff;border:none;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+.stop.show{display:block}
+.sec{width:100%;background:#1a1a1a;color:#ff4d6d;border:1px solid #ff4d6d;border-radius:8px;padding:8px;font-weight:600;cursor:pointer;margin-bottom:8px}
+.sec:disabled{opacity:.4;cursor:not-allowed}
+.status{background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:11px;color:#aaa;margin-bottom:8px;min-height:34px}
+.list{max-height:360px;overflow-y:auto;font-size:11px;line-height:1.9;word-break:break-all}
+.list a{color:#ff4d6d;text-decoration:none}
+.item{display:flex;align-items:flex-start;gap:6px;padding:5px 0;border-bottom:1px solid #1d1d1d}
+.item .txt{flex:1;min-width:0}
+.item .n{color:#666}
+.item .meta{font-size:10px;color:#777;line-height:1.4;word-break:break-word}
+.x{flex:none;width:24px;height:24px;border:none;border-radius:6px;background:#2a0f16;color:#ff4d6d;font-size:13px;font-weight:700;cursor:pointer}
+.x:hover{background:#e60023;color:#fff}
+</style></head><body>
+<div class="header"><h1>📌 Pinterest Pin Link Finder</h1><div class="credit">Made by <b>Amar</b></div></div>
+<div class="body">
+  <div class="section"><div class="title">🔎 Keywords (ek line me ek)</div>
+    <textarea id="kw"></textarea>
+  </div>
+  <div class="section"><div class="title">⚙️ Settings</div>
+    <div class="row">🎯 Kitni links chahiye: <input type="number" id="limit" min="1" max="5000" value="1000"/></div>
+    <div class="row">📜 Scroll per keyword: <input type="number" id="scrolls" min="1" max="500" value="80"/> <span style="color:#555">(max 500)</span></div>
+    <div class="row">📝 Pin ke description me ye word ho (optional, comma se; khali = sab pins):</div>
+    <input type="text" id="must" placeholder="khali chhodo toh koi filter nahi" style="margin-top:6px"/>
+    <div class="row"><label><input type="checkbox" id="skipOld" checked/> Pehle di hui links dobara mat do</label></div>
+    <div class="hint">Koi channel / user / news block nahi hai. Sirf ek hi pin ki link do baar nahi aati. ✕ dabane par link sirf is list se hat jaati hai (Excel me nahi jayegi).<br><br>Pinterest me pehle se login rakho (Chrome me), warna thode hi pins dikhte hain. Run ke time ek chhoti alag window khulegi, usse band mat karo.</div>
+  </div>
+  <div class="section"><div class="title">💾 Data backup</div>
+    <div class="btns"><button class="sec" id="backup" style="margin:0">⬇ Backup</button><button class="sec" id="restore" style="margin:0">⬆ Restore</button></div>
+    <input type="file" id="restoreFile" accept=".json" style="display:none"/>
+  </div>
+  <div class="btns"><button class="main" id="go">⚡ Links dhundo</button><button class="stop" id="stop">⏹ Stop</button></div>
+  <button class="sec" id="dl" disabled>📥 Excel Download (sirf bachi hui links)</button>
+  <div class="status" id="info"></div>
+  <div class="status" id="status">Keywords daalo aur start dabao.</div>
+  <div class="section"><div class="title">✅ Mili links: <span id="cnt">0</span> <span style="text-transform:none;letter-spacing:0;color:#666">· ✕ = hatao</span></div><div class="list" id="list"></div></div>
+</div>
+<script src="xlsx.full.min.js"></script><script src="popup.js"></script>
+</body></html>
